@@ -4,8 +4,8 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 
 ## Current status
 
-- **Current phase:** 4 (Testing the tool)
-- **Next step:** Phase 4, task 1
+- **Current phase:** 5 (Final polish and demo)
+- **Next step:** Phase 5, task 1
 - **Blockers:** none
 - **Last updated:** 2026-12-23
 
@@ -15,7 +15,7 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 | 1 | Scan engine and demo pages | Done |
 | 2 | Scan page and results | Done |
 | 3 | History, compare and report | Done |
-| 4 | Testing the tool (SQA part) | Not started |
+| 4 | Testing the tool (SQA part) | Done |
 | 5 | Final polish and demo | Not started |
 
 Status values: Not started, In progress, Done
@@ -142,15 +142,15 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 
 ## Phase 4: Testing the tool (SQA part)
 
-- [ ] `docs/TEST-CASES.md`, 15 to 20 cases with: ID, title, technique, steps, expected, actual, pass/fail. Run every case for real. Use these techniques:
+- [x] `docs/TEST-CASES.md`, 15 to 20 cases with: ID, title, technique, steps, expected, actual, pass/fail. Run every case for real. Use these techniques:
   - Equivalence partitioning (one test per group of similar inputs): valid link, invalid link, not a web link, empty
   - Boundary value analysis (test at the edges): score at 0, 1, 99, 100, and more than 100 points lost
   - Error handling: site not found, timeout, server stopped
   - Functional: scan, filter, history, compare, report, delete
-- [ ] Detection result table: 10 planted, how many found, how many false alarms on `fixed.html`
-- [ ] Limits section: the 3 problems in `limits.html` that the tool missed, and why a human must check them
-- [ ] Scan our own app pages with the app, and fix what it finds
-- [ ] List of real bugs found while building, with cause and fix
+- [x] Detection result table: 10 planted, how many found, how many false alarms on `fixed.html`
+- [x] Limits section: the 3 problems in `limits.html` that the tool missed, and why a human must check them
+- [x] Scan our own app pages with the app, and fix what it finds
+- [x] List of real bugs found while building, with cause and fix
 
 **Done when:** all tests pass and every row in `TEST-CASES.md` has a real actual result.
 
@@ -177,3 +177,4 @@ One row per session, newest at the bottom.
 | 2026-12-23 | 1 | Demo pages, types, link check, score, scanner, 22 tests. Done-when passed: bad.html 10 rules and score 30, fixed.html 100, limits.html 0 issues | Added one clear error that the plan did not list: a page that answers 404 or 500 is reported, not scanned. |
 | 2026-12-23 | 2 | Storage, scan API, home page, result page with filter and manual-check section. Done-when checked in a real browser | The server now listens only on this laptop (127.0.0.1), so others on the same Wi-Fi cannot use the scanner. The API accepts only JSON, so other websites cannot start scans. |
 | 2026-12-23 | 3 | History with delete, compare page, printable report, storage and compare tests (31 tests). Done-when checked in a browser: 30 to 100, 10 fixed, PDF clean | The printed report always contains all issues, even when the screen is filtered. |
+| 2026-12-23 | 4 | TEST-CASES.md with 20 cases run for real (20 passed), detection table, limits, self-scan, bug list | Fixed two real bugs: non-web-page links got a score, and one hanging image failed the scan. |

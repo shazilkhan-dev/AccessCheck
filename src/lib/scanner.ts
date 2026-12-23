@@ -1,5 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { chromium, errors, type Browser } from "playwright";
+import {
+  chromium,
+  errors,
+  type Browser,
+  type Page,
+  type Response,
+} from "playwright";
 import { calculateScore } from "./score";
 import { SEVERITIES, type Issue, type ScanResult } from "./types";
 
@@ -11,6 +17,8 @@ const RULE_TAGS = [
   "wcag22aa",
   "best-practice",
 ];
+
+const NOT_A_PAGE = "This link is not a web page. Enter a link to a page.";
 
 /** An error whose message is safe to show to the user. */
 export class ScanError extends Error {}
@@ -31,16 +39,12 @@ export async function scanPage(
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    const response = await page.goto(url, { timeout: timeoutMs });
-    if (response && response.status() >= 400) {
-      throw new ScanError(
-        `The page answered with error ${response.status()}. Check the link.`,
-      );
-    }
-    // Give JavaScript a short time to finish building the page.
-    await page
-      .waitForLoadState("networkidle", { timeout: 3000 })
-      .catch(() => {});
+    const response = await page.goto(url, {
+      timeout: timeoutMs,
+      waitUntil: "domcontentloaded",
+    });
+    if (response) checkResponse(response);
+    await waitForRest(page, timeoutMs);
 
     const analysis = new AxeBuilder({ page }).withTags(RULE_TAGS).analyze();
     const results = await withTimeout(analysis, timeoutMs);
@@ -68,6 +72,31 @@ async function openBrowser(): Promise<Browser> {
       "The scan browser could not start. Run: npx playwright install chromium",
     );
   }
+}
+
+/** Stops early if the link gave an error or something that is not a web page. */
+function checkResponse(response: Response): void {
+  if (response.status() >= 400) {
+    throw new ScanError(
+      `The page answered with error ${response.status()}. Check the link.`,
+    );
+  }
+  const type = response.headers()["content-type"] ?? "";
+  if (type && !/html/i.test(type)) throw new ScanError(NOT_A_PAGE);
+}
+
+/**
+ * Gives images and JavaScript a short time to finish. A slow advert or tracker
+ * must not fail the whole scan, so running out of time here is not an error.
+ */
+async function waitForRest(page: Page, timeoutMs: number): Promise<void> {
+  const ignore = () => {};
+  await page
+    .waitForLoadState("load", { timeout: Math.min(timeoutMs, 10_000) })
+    .catch(ignore);
+  await page
+    .waitForLoadState("networkidle", { timeout: 3000 })
+    .catch(ignore);
 }
 
 /** Changes axe results into our own shape, worst severity first. */
@@ -123,6 +152,10 @@ function toScanError(error: unknown): ScanError {
     return new ScanError(
       "Could not connect to the site. It may be down or the link is wrong.",
     );
+  }
+  // A link to a file starts a download instead of opening a page.
+  if (message.includes("Download is starting")) {
+    return new ScanError(NOT_A_PAGE);
   }
   if (message.includes("ERR_INTERNET_DISCONNECTED")) {
     return new ScanError("No internet connection.");

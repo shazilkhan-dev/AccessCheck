@@ -58,13 +58,26 @@ describe("scanPage on the demo pages", () => {
 });
 
 describe("scanPage errors", () => {
-  // A small local server: /missing answers 404, /slow never answers.
+  // A small local server with one problem per path. /slow never answers.
   let server: Server;
   let base: string;
 
   beforeAll(async () => {
     server = createServer((request, response) => {
-      if (request.url === "/missing") response.writeHead(404).end("no page");
+      const send = (status: number, type: string, body: string) =>
+        response.writeHead(status, { "content-type": type }).end(body);
+
+      if (request.url === "/missing") send(404, "text/html", "no page");
+      if (request.url === "/data") send(200, "application/json", '{"a":1}');
+      if (request.url === "/file") send(200, "application/zip", "zip");
+      if (request.url === "/hanging-image") {
+        send(
+          200,
+          "text/html",
+          `<!DOCTYPE html><html lang="en"><head><title>Test</title></head>
+          <body><main><h1>Test</h1><img src="/slow" alt="Map"></main></body></html>`,
+        );
+      }
     });
     await new Promise<void>((resolve) =>
       server.listen(0, "127.0.0.1", resolve),
@@ -101,6 +114,26 @@ describe("scanPage errors", () => {
     "explains an error page",
     async () => {
       await expect(scanPage(`${base}/missing`)).rejects.toThrow("error 404");
+    },
+    SLOW,
+  );
+
+  it.each(["/data", "/file"])(
+    "does not give a score to %s, which is not a web page",
+    async (link) => {
+      await expect(scanPage(`${base}${link}`)).rejects.toThrow(
+        "not a web page",
+      );
+    },
+    SLOW,
+  );
+
+  it(
+    "still scans a page when one image never finishes loading",
+    async () => {
+      const result = await scanPage(`${base}/hanging-image`, 3000);
+
+      expect(result.issues).toEqual([]);
     },
     SLOW,
   );
