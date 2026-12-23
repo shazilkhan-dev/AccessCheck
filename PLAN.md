@@ -4,14 +4,14 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 
 ## Current status
 
-- **Current phase:** 0 (Setup)
-- **Next step:** Phase 0, task 1
+- **Current phase:** 1 (Scan engine and demo pages)
+- **Next step:** Phase 1, task 1
 - **Blockers:** none
-- **Last updated:** not started
+- **Last updated:** 2026-12-23
 
 | Phase | What | Status |
 |---|---|---|
-| 0 | Setup | Not started |
+| 0 | Setup | Done |
 | 1 | Scan engine and demo pages | Not started |
 | 2 | Scan page and results | Not started |
 | 3 | History, compare and report | Not started |
@@ -85,15 +85,15 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 
 ## Phase 0: Setup
 
-- [ ] Check `node -v` is 22.12 or newer. Folder name must be lowercase with no spaces
-- [ ] Move `PLAN.md` and `CLAUDE.md` into `docs/` for now (the installer refuses a folder that has them), then run:
+- [x] Check `node -v` is 22.12 or newer. Folder name must be lowercase with no spaces
+- [x] Move `PLAN.md` and `CLAUDE.md` into `docs/` for now (the installer refuses a folder that has them), then run:
   `npx create-next-app@latest . --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --disable-git --yes`
-- [ ] Move both files back to the root. Keep the `AGENTS.md` that Next.js created
-- [ ] Install: `npm i playwright @axe-core/playwright`, then `npm i -D vitest @types/node@22`, then `npx playwright install chromium`
-- [ ] In `next.config.ts`: add `serverExternalPackages` (see CLAUDE.md), remove `cacheComponents` and `partialPrefetching`, keep the Tailwind `turbopack` part
-- [ ] Replace the Google font in `layout.tsx` with a system font, so the build works without internet
-- [ ] Add the script `"test": "vitest run"`. Add `data/` to `.gitignore`
-- [ ] `git init` and first commit
+- [x] Move both files back to the root. Keep the `AGENTS.md` that Next.js created
+- [x] Install: `npm i playwright @axe-core/playwright`, then `npm i -D vitest @types/node@22`, then `npx playwright install chromium`
+- [x] In `next.config.ts`: add `serverExternalPackages` (see CLAUDE.md), remove `cacheComponents` and `partialPrefetching`, keep the Tailwind `turbopack` part
+- [x] Replace the Google font in `layout.tsx` with a system font, so the build works without internet
+- [x] Add the script `"test": "vitest run"`. Add `data/` to `.gitignore`
+- [x] `git init` and first commit
 
 **Done when:** `npm run lint` and `npm run build` pass, and the home page opens.
 
@@ -173,4 +173,4 @@ One row per session, newest at the bottom.
 
 | Date | Phase | What was done | Problems or decisions |
 |---|---|---|---|
-| | | | |
+| 2026-12-23 | 0 | Next.js project set up, packages installed, lint and build pass, home page opens | Scaffolded in a temporary folder and copied in, because the installer refuses capital letters and existing files. `playwright` pinned to 1.63.0. `npm test` has no test files until Phase 1. |
