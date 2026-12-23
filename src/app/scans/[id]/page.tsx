@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import IssueCard from "@/components/IssueCard";
 import IssueList from "@/components/IssueList";
+import PrintButton from "@/components/PrintButton";
 import ScoreSummary from "@/components/ScoreSummary";
 import { formatDate } from "@/lib/format";
 import { getScan } from "@/lib/storage";
@@ -24,6 +25,8 @@ export default async function ScanPage({ params }: PageProps<"/scans/[id]">) {
       <p>
         <strong>Scanned:</strong> {formatDate(scan.createdAt)}
       </p>
+
+      <PrintButton />
 
       <ScoreSummary scan={scan} />
 

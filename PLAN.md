@@ -4,8 +4,8 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 
 ## Current status
 
-- **Current phase:** 3 (History, compare and report)
-- **Next step:** Phase 3, task 1
+- **Current phase:** 4 (Testing the tool)
+- **Next step:** Phase 4, task 1
 - **Blockers:** none
 - **Last updated:** 2026-12-23
 
@@ -14,7 +14,7 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 | 0 | Setup | Done |
 | 1 | Scan engine and demo pages | Done |
 | 2 | Scan page and results | Done |
-| 3 | History, compare and report | Not started |
+| 3 | History, compare and report | Done |
 | 4 | Testing the tool (SQA part) | Not started |
 | 5 | Final polish and demo | Not started |
 
@@ -133,10 +133,10 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 
 ## Phase 3: History, compare and report
 
-- [ ] History page: link, date, score, issue count, delete button with confirmation
-- [ ] `compare.ts` and compare page: pick any two scans, show score change and Fixed / New / Remaining rules
-- [ ] Report: print styles on the result page and a "Download report" button that opens the browser's print window (Save as PDF)
-- [ ] Tests for storage and compare
+- [x] History page: link, date, score, issue count, delete button with confirmation
+- [x] `compare.ts` and compare page: pick any two scans, show score change and Fixed / New / Remaining rules
+- [x] Report: print styles on the result page and a "Download report" button that opens the browser's print window (Save as PDF)
+- [x] Tests for storage and compare
 
 **Done when:** comparing `bad.html` with `fixed.html` shows score 30 to 100 and 10 fixed, and the PDF looks clean.
 
@@ -176,3 +176,4 @@ One row per session, newest at the bottom.
 | 2026-12-23 | 0 | Next.js project set up, packages installed, lint and build pass, home page opens | Scaffolded in a temporary folder and copied in, because the installer refuses capital letters and existing files. `playwright` pinned to 1.63.0. `npm test` has no test files until Phase 1. |
 | 2026-12-23 | 1 | Demo pages, types, link check, score, scanner, 22 tests. Done-when passed: bad.html 10 rules and score 30, fixed.html 100, limits.html 0 issues | Added one clear error that the plan did not list: a page that answers 404 or 500 is reported, not scanned. |
 | 2026-12-23 | 2 | Storage, scan API, home page, result page with filter and manual-check section. Done-when checked in a real browser | The server now listens only on this laptop (127.0.0.1), so others on the same Wi-Fi cannot use the scanner. The API accepts only JSON, so other websites cannot start scans. |
+| 2026-12-23 | 3 | History with delete, compare page, printable report, storage and compare tests (31 tests). Done-when checked in a browser: 30 to 100, 10 fixed, PDF clean | The printed report always contains all issues, even when the screen is filtered. |

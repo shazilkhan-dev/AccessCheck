@@ -33,3 +33,17 @@ body {
   outline: 3px solid #b45309;
   outline-offset: 2px;
 }
+
+/* The printable report (Save as PDF). */
+@media print {
+  body {
+    /* Keep the severity colours on paper. */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-url::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+}

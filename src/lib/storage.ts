@@ -1,5 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  readdir,
+  readFile,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 import type { Scan, ScanResult } from "./types";
 
@@ -34,5 +40,38 @@ export async function getScan(id: string): Promise<Scan | null> {
     return JSON.parse(await readFile(scanFile(id), "utf8")) as Scan;
   } catch {
     return null;
+  }
+}
+
+/** All saved scans, newest first. Damaged files are skipped. */
+export async function listScans(): Promise<Scan[]> {
+  let files: string[];
+  try {
+    // The comment stops the build from bundling the whole project for this.
+    files = await readdir(/*turbopackIgnore: true*/ scansDir());
+  } catch (error) {
+    // No folder yet means nothing has been saved.
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+  const scans = await Promise.all(
+    files
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => getScan(path.basename(file, ".json"))),
+  );
+  return scans
+    .filter((scan): scan is Scan => scan !== null)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+/** Returns false if there was no such scan. */
+export async function deleteScan(id: string): Promise<boolean> {
+  if (!ID_PATTERN.test(id)) return false;
+  try {
+    await unlink(scanFile(id));
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
   }
 }

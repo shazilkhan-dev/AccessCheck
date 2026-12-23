@@ -23,6 +23,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="nav-link">
               Scan
             </Link>
+            <Link href="/history" className="nav-link">
+              History
+            </Link>
+            <Link href="/compare" className="nav-link">
+              Compare
+            </Link>
           </nav>
         </header>
         <main id="main" tabIndex={-1} className="mx-auto max-w-3xl p-4">

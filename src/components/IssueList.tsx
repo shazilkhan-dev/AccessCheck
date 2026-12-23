@@ -37,8 +37,13 @@ export default function IssueList({ issues }: { issues: Issue[] }) {
         Showing {shown.length} of {issues.length} issues.
       </p>
       <ul className="mt-3 space-y-4">
-        {shown.map((issue) => (
-          <IssueCard key={issue.ruleId} issue={issue} />
+        {/* Hidden issues are still printed, so the report is always complete. */}
+        {issues.map((issue) => (
+          <IssueCard
+            key={issue.ruleId}
+            issue={issue}
+            className={shown.includes(issue) ? "" : "hidden print:list-item"}
+          />
         ))}
       </ul>
     </>
