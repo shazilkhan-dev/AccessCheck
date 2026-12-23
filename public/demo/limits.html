@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Real problems that automatic tools do not catch. A human must check these. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Limits of automatic testing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #111111; background: #ffffff; }
+    p { margin: 24px 0; }
+    a { display: inline-block; padding: 8px 4px; color: #1d4ed8; }
+    /* Problem 3: keyboard users cannot see where they are. */
+    a:focus, a:focus-visible { outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Limits of automatic testing</h1>
+
+    <!-- Problem 1: the alt text exists but says nothing useful. -->
+    <p><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%23336699'/%3E%3C/svg%3E" width="120" height="80" alt="photo1"></p>
+
+    <!-- Problem 2: the link text does not say where the link goes. -->
+    <p><a href="#top">click here</a></p>
+  </main>
+</body>
+</html>

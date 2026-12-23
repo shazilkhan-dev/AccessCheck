@@ -4,15 +4,15 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 
 ## Current status
 
-- **Current phase:** 1 (Scan engine and demo pages)
-- **Next step:** Phase 1, task 1
+- **Current phase:** 2 (Scan page and results)
+- **Next step:** Phase 2, task 1
 - **Blockers:** none
 - **Last updated:** 2026-12-23
 
 | Phase | What | Status |
 |---|---|---|
 | 0 | Setup | Done |
-| 1 | Scan engine and demo pages | Not started |
+| 1 | Scan engine and demo pages | Done |
 | 2 | Scan page and results | Not started |
 | 3 | History, compare and report | Not started |
 | 4 | Testing the tool (SQA part) | Not started |
@@ -99,7 +99,7 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 
 ## Phase 1: Scan engine and demo pages
 
-- [ ] `bad.html` with exactly these 10 mistakes, one of each:
+- [x] `bad.html` with exactly these 10 mistakes, one of each:
 
 | # | Mistake | axe rule | Severity |
 |---|---|---|---|
@@ -114,10 +114,10 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 | 9 | Heading jumps from h1 to h4 | `heading-order` (best practice) | Moderate |
 | 10 | Zoom blocked with `user-scalable=no` | `meta-viewport` | Moderate |
 
-- [ ] `fixed.html`: same page with all 10 corrected. Give the link enough padding, or `target-size` fails
-- [ ] `limits.html`: valid page with `alt="photo1"`, a "click here" link and no visible focus outline
-- [ ] `types.ts`, `validate-url.ts`, `score.ts`, `scanner.ts` (30 second timeout; clear errors for a wrong link, site not found, timeout)
-- [ ] Tests for scanner, score and link validation. The scanner test opens the demo files with `file://` links, so call `scanner.ts` directly and keep link validation separate
+- [x] `fixed.html`: same page with all 10 corrected. Give the link enough padding, or `target-size` fails
+- [x] `limits.html`: valid page with `alt="photo1"`, a "click here" link and no visible focus outline
+- [x] `types.ts`, `validate-url.ts`, `score.ts`, `scanner.ts` (30 second timeout; clear errors for a wrong link, site not found, timeout)
+- [x] Tests for scanner, score and link validation. The scanner test opens the demo files with `file://` links, so call `scanner.ts` directly and keep link validation separate
 
 **Done when:** tests prove `bad.html` gives exactly those 10 rules and score 30, `fixed.html` gives 0 issues and score 100, `limits.html` gives 0 issues.
 
@@ -174,3 +174,4 @@ One row per session, newest at the bottom.
 | Date | Phase | What was done | Problems or decisions |
 |---|---|---|---|
 | 2026-12-23 | 0 | Next.js project set up, packages installed, lint and build pass, home page opens | Scaffolded in a temporary folder and copied in, because the installer refuses capital letters and existing files. `playwright` pinned to 1.63.0. `npm test` has no test files until Phase 1. |
+| 2026-12-23 | 1 | Demo pages, types, link check, score, scanner, 22 tests. Done-when passed: bad.html 10 rules and score 30, fixed.html 100, limits.html 0 issues | Added one clear error that the plan did not list: a page that answers 404 or 500 is reported, not scanned. |
