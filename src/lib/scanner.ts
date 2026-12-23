@@ -136,8 +136,11 @@ async function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   }
 }
 
-/** Turns technical browser errors into messages a user understands. */
-function toScanError(error: unknown): ScanError {
+/**
+ * Turns technical browser errors into messages a user understands.
+ * Exported so the tests can check each message without a network.
+ */
+export function toScanError(error: unknown): ScanError {
   if (error instanceof ScanError) return error;
 
   if (error instanceof errors.TimeoutError) {

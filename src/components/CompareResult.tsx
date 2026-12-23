@@ -1,4 +1,5 @@
 import { compareScans } from "@/lib/compare";
+import { formatDate } from "@/lib/format";
 import type { Issue, Scan } from "@/lib/types";
 import SeverityBadge from "./SeverityBadge";
 
@@ -16,8 +17,16 @@ export default function CompareResult({ before, after }: Props) {
       <h2 id="result-heading" className="text-xl font-semibold">
         Result
       </h2>
+      <p className="mt-2 break-all">
+        <strong>Before:</strong> {before.url} ({formatDate(before.createdAt)})
+      </p>
+      <p className="break-all">
+        <strong>After:</strong> {after.url} ({formatDate(after.createdAt)})
+      </p>
       {before.url !== after.url && (
-        <p className="mt-2 text-sm">Note: these two scans have different links.</p>
+        <p className="mt-1 text-sm">
+          Note: these two scans have different links.
+        </p>
       )}
       <p className="mt-2 text-lg">
         Score: <strong>{before.score}</strong> to <strong>{after.score}</strong>{" "}

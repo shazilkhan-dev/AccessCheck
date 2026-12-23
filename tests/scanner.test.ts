@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { scanPage } from "../src/lib/scanner";
+import { scanPage, toScanError } from "../src/lib/scanner";
 
 // These tests open a real browser, so they need more time than normal tests.
 const SLOW = 60_000;
@@ -91,10 +91,11 @@ describe("scanPage errors", () => {
   });
 
   it(
-    "explains that the site was not found",
+    "explains a link to a site that does not exist",
     async () => {
+      // The correct message depends on whether this computer has internet.
       await expect(scanPage("http://no-such-site.invalid/")).rejects.toThrow(
-        "Site not found",
+        /Site not found|No internet connection/,
       );
     },
     SLOW,
@@ -137,4 +138,13 @@ describe("scanPage errors", () => {
     },
     SLOW,
   );
+});
+
+describe("toScanError", () => {
+  it.each([
+    ["net::ERR_NAME_NOT_RESOLVED", "Site not found"],
+    ["net::ERR_INTERNET_DISCONNECTED", "No internet connection"],
+  ])("explains %s", (browserError, message) => {
+    expect(toScanError(new Error(browserError)).message).toContain(message);
+  });
 });

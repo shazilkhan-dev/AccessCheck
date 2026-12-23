@@ -31,7 +31,9 @@ export default function CompareForm({ scans, beforeId, afterId }: Props) {
           >
             {scans.map((scan) => (
               <option key={scan.id} value={scan.id}>
-                {formatDate(scan.createdAt)} · score {scan.score} · {scan.url}
+                {/* Short parts first: phones cut off the end of the line. */}
+                Score {scan.score} · {scan.url.replace(/^https?:\/\//, "")} ·{" "}
+                {formatDate(scan.createdAt)}
               </option>
             ))}
           </select>

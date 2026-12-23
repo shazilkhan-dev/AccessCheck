@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import NavLinks from "@/components/NavLinks";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,18 +17,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b border-slate-300 print:hidden">
           <nav
             aria-label="Main"
-            className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 p-4"
+            className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 p-4 sm:gap-x-8"
           >
             <span className="text-lg font-bold">AccessCheck</span>
-            <Link href="/" className="nav-link">
-              Scan
-            </Link>
-            <Link href="/history" className="nav-link">
-              History
-            </Link>
-            <Link href="/compare" className="nav-link">
-              Compare
-            </Link>
+            <NavLinks />
           </nav>
         </header>
         <main id="main" tabIndex={-1} className="mx-auto max-w-3xl p-4">

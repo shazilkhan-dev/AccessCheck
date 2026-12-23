@@ -102,10 +102,11 @@ Nothing needed fixing from this check. A screen reader test by a person has not 
 | 3 | The build warned that the whole project would be bundled | Reading the build output | The history reads a folder chosen while the app runs | Told the build tool to skip that line |
 | 4 | Issue boxes in the PDF report were cut across two pages | Reading the PDF | No print rule for page breaks | Keep each box on one page where it fits |
 | 5 | Other computers on the same network could have used the scanner | Design review | Next.js listens on all network addresses by default | The server listens only on this computer (`127.0.0.1`) |
+| 6 | `npm test` failed with the internet off | Full practice run without internet | One test expected "Site not found", but offline the correct message is "No internet connection" | Each message is now tested without a network |
 
 ## Automated tests
 
-`npm test` runs 34 tests with Vitest.
+`npm test` runs 36 tests with Vitest.
 
 | File | What it checks |
 |---|---|

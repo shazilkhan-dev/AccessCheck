@@ -4,8 +4,8 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 
 ## Current status
 
-- **Current phase:** 5 (Final polish and demo)
-- **Next step:** Phase 5, task 1
+- **Current phase:** all phases done (0 to 5)
+- **Next step:** run the project on your own laptop and practise `docs/DEMO.md`
 - **Blockers:** none
 - **Last updated:** 2026-12-23
 
@@ -16,7 +16,7 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 | 2 | Scan page and results | Done |
 | 3 | History, compare and report | Done |
 | 4 | Testing the tool (SQA part) | Done |
-| 5 | Final polish and demo | Not started |
+| 5 | Final polish and demo | Done |
 
 Status values: Not started, In progress, Done
 
@@ -156,10 +156,10 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 
 ## Phase 5: Final polish and demo
 
-- [ ] Clean, consistent design. Check it at phone width too
-- [ ] `README.md`: what it does, how to run it, screenshots, limits
-- [ ] `docs/DEMO.md`: 5 minute demo script and 10 viva questions with answers
-- [ ] Full practice run with `npm run build` and `npm start`, with the internet off
+- [x] Clean, consistent design. Check it at phone width too
+- [x] `README.md`: what it does, how to run it, screenshots, limits
+- [x] `docs/DEMO.md`: 5 minute demo script and 10 viva questions with answers
+- [x] Full practice run with `npm run build` and `npm start`, with the internet off
 
 **Demo order:** scan `bad.html` → explain one issue → scan `fixed.html` → compare → PDF report → `limits.html` → run `npm test`
 
@@ -178,3 +178,4 @@ One row per session, newest at the bottom.
 | 2026-12-23 | 2 | Storage, scan API, home page, result page with filter and manual-check section. Done-when checked in a real browser | The server now listens only on this laptop (127.0.0.1), so others on the same Wi-Fi cannot use the scanner. The API accepts only JSON, so other websites cannot start scans. |
 | 2026-12-23 | 3 | History with delete, compare page, printable report, storage and compare tests (31 tests). Done-when checked in a browser: 30 to 100, 10 fixed, PDF clean | The printed report always contains all issues, even when the screen is filtered. |
 | 2026-12-23 | 4 | TEST-CASES.md with 20 cases run for real (20 passed), detection table, limits, self-scan, bug list | Fixed two real bugs: non-web-page links got a score, and one hanging image failed the scan. |
+| 2026-12-23 | 5 | Phone layout, current-page menu, README with screenshots, DEMO.md. Full demo run twice with no network, 36 tests pass | All phases were done in one session because the request was to complete the project. A test that needed internet was fixed. Not yet run on the real demo laptop. |
