@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Demo page with 10 planted accessibility mistakes, one of each. See PLAN.md. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Mistake 7: there is no <title> -->
+  <!-- Mistake 8: <html> has no lang attribute -->
+  <!-- Mistake 10: user-scalable=no blocks zoom -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; color: #111111; background: #ffffff; }
+    p { margin: 24px 0; }
+    input, select, button { font: inherit; min-width: 120px; min-height: 36px; }
+    .icon-link { display: inline-block; width: 36px; height: 36px; background: #336699; }
+    .faint { color: #bbbbbb; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Campus Library</h1>
+
+    <!-- Mistake 1: image without alt -->
+    <p><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Crect width='120' height='80' fill='%23336699'/%3E%3C/svg%3E" width="120" height="80"></p>
+
+    <!-- Mistake 9: heading jumps from h1 to h4 -->
+    <h4>Join the library</h4>
+
+    <!-- Mistake 2: text input without a label -->
+    <p>Your name <input type="text" name="name"></p>
+
+    <!-- Mistake 3: dropdown without a label -->
+    <p>Your department
+      <select name="department">
+        <option>Computer Science</option>
+        <option>Business</option>
+      </select>
+    </p>
+
+    <!-- Mistake 4: empty button -->
+    <p><button type="button"></button></p>
+
+    <!-- Mistake 5: empty link -->
+    <p><a class="icon-link" href="#top"></a></p>
+
+    <!-- Mistake 6: light grey text on white -->
+    <p class="faint">Opening hours: Monday to Friday, 9 to 5.</p>
+  </main>
+</body>
+</html>

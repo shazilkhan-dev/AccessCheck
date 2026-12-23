@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+body {
+  background: #ffffff;
+  color: #171717;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply cursor-pointer rounded bg-blue-800 px-5 py-2 font-semibold text-white hover:bg-blue-900 disabled:cursor-wait disabled:bg-slate-600;
+  }
+
+  .btn-secondary {
+    @apply cursor-pointer rounded border border-blue-800 px-4 py-2 font-semibold text-blue-800 hover:bg-blue-50 disabled:cursor-wait disabled:border-slate-600 disabled:text-slate-600;
+  }
+
+  .link {
+    @apply text-blue-800 underline hover:text-blue-950;
+  }
+
+  .nav-link {
+    @apply inline-block rounded px-1 py-1 text-blue-800 underline-offset-4 hover:underline;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply font-bold underline decoration-2;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:underline;
+  }
+}
+
+/* A clear outline for keyboard users. */
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+
+/* The printable report (Save as PDF). */
+@media print {
+  body {
+    /* Keep the severity colours on paper. */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-url::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+}
