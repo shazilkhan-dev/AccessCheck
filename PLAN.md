@@ -4,8 +4,8 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 
 ## Current status
 
-- **Current phase:** 2 (Scan page and results)
-- **Next step:** Phase 2, task 1
+- **Current phase:** 3 (History, compare and report)
+- **Next step:** Phase 3, task 1
 - **Blockers:** none
 - **Last updated:** 2026-12-23
 
@@ -13,7 +13,7 @@ SQA project, Topic 44: Automated Accessibility Testing Tool for Websites
 |---|---|---|
 | 0 | Setup | Done |
 | 1 | Scan engine and demo pages | Done |
-| 2 | Scan page and results | Not started |
+| 2 | Scan page and results | Done |
 | 3 | History, compare and report | Not started |
 | 4 | Testing the tool (SQA part) | Not started |
 | 5 | Final polish and demo | Not started |
@@ -123,11 +123,11 @@ This is our own formula. The UI must say so, and say that a score of 100 does no
 
 ## Phase 2: Scan page and results
 
-- [ ] `storage.ts`: save and read scans. Accept only ids that the app made itself
-- [ ] `POST /api/scan`: validate link, scan, save, return id
-- [ ] Home page: link input, Scan button, loading and error states, and quick buttons for the demo pages
-- [ ] Result page: score, count by severity, issue list (worst first) with element, reason, fix and "Learn more" link
-- [ ] Severity filter and the "Needs manual check" section
+- [x] `storage.ts`: save and read scans. Accept only ids that the app made itself
+- [x] `POST /api/scan`: validate link, scan, save, return id
+- [x] Home page: link input, Scan button, loading and error states, and quick buttons for the demo pages
+- [x] Result page: score, count by severity, issue list (worst first) with element, reason, fix and "Learn more" link
+- [x] Severity filter and the "Needs manual check" section
 
 **Done when:** scanning `bad.html` in the browser shows 10 issues and score 30, and a wrong link shows a clear message.
 
@@ -175,3 +175,4 @@ One row per session, newest at the bottom.
 |---|---|---|---|
 | 2026-12-23 | 0 | Next.js project set up, packages installed, lint and build pass, home page opens | Scaffolded in a temporary folder and copied in, because the installer refuses capital letters and existing files. `playwright` pinned to 1.63.0. `npm test` has no test files until Phase 1. |
 | 2026-12-23 | 1 | Demo pages, types, link check, score, scanner, 22 tests. Done-when passed: bad.html 10 rules and score 30, fixed.html 100, limits.html 0 issues | Added one clear error that the plan did not list: a page that answers 404 or 500 is reported, not scanned. |
+| 2026-12-23 | 2 | Storage, scan API, home page, result page with filter and manual-check section. Done-when checked in a real browser | The server now listens only on this laptop (127.0.0.1), so others on the same Wi-Fi cannot use the scanner. The API accepts only JSON, so other websites cannot start scans. |
